@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-cream: #F8F4F0;
+  --color-desktop: #EFEAE4;
+  --color-sand: #EAE0D3;
+  --color-border-warm: #EDE5DC;
+  --color-taupe: #A68B6B;
+  --color-taupe-dark: #8F7556;
+  --color-ink: #241E1B;
+  --color-muted: #746B65;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #EFEAE4;
+    color: #241E1B;
+  }
+}
+
+/* Continuous editorial marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Soft diagonal shimmer sweep on the primary WhatsApp metallic card */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  55%,
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer-sweep 4.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+/* Hide scrollbars cleanly for horizontal boutique carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reusable taupe-gold metallic surfaces */
+.bg-taupe-metallic {
+  background: linear-gradient(135deg, #8F7556 0%, #C5AC8E 52%, #9E8363 100%);
+}
+
+.bg-whatsapp-featured {
+  background: linear-gradient(125deg, #987C5C 0%, #C5AA88 55%, #AE9270 100%);
+}
+
+.bg-instagram-gradient {
+  background: linear-gradient(45deg, #F09433 0%, #E6683C 25%, #DC2743 55%, #CC2366 78%, #BC1888 100%);
+}
+
+.shadow-boutique {
+  box-shadow: 0 4px 20px rgba(90, 70, 50, 0.06);
+}
+
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-shimmer {
+    animation: none;
+  }
+}

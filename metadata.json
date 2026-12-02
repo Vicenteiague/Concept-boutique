@@ -1,0 +1,6 @@
+{
+  "name": "F.Concept Boutique",
+  "description": "BioSite e Mini-Loja Web Mobile-First da F.Concept Boutique (Contagem/MG) — moda feminina elegante e atemporal com catálogo interativo, Pix e pedido direto pelo WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
